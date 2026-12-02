@@ -63,3 +63,5 @@ Unit tests use generated local fixtures and never contact a release service. [CI
 ## Downloadable preview
 
 [Source/skill ZIP instructions and EdgeEval case study](docs/public-preview.md).
+
+[Reproduce a public-package check: real test records, normal ZIP, and tampered copies](docs/case-study.md).
