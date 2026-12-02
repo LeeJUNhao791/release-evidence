@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 484" width="980" height="484" role="img" aria-labelledby="title desc">
+  <title id="title">Release Evidence — PASS vs FAIL CLI Demo</title>
+  <desc id="desc">Comparison of release_evidence.py exiting 0 when requested local, download-byte, and opt-in smoke checks pass versus exiting 1 when download bytes mismatch and withhold smoke execution.</desc>
+  <defs>
+    <style>
+      .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+    </style>
+  </defs>
+
+  <!-- Outer card -->
+  <rect x="0" y="0" width="980" height="484" rx="14" fill="#0d1117"/>
+  <rect x="1" y="1" width="978" height="482" rx="13" fill="none" stroke="#30363d" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="24" y="30" class="sans" font-size="16" font-weight="700" fill="#f0f6fc">release-evidence · Release Evidence Check Demo</text>
+  <text x="24" y="49" class="sans" font-size="12" fill="#9198a1">Checks commit assertion, artifact SHA-256, supplied test records, download bytes &amp; opt-in smoke</text>
+  <rect x="694" y="18" width="150" height="24" rx="12" fill="#2d2007" stroke="#d29922"/>
+  <text x="769" y="34" text-anchor="middle" class="mono" font-size="10.3" font-weight="600" fill="#e3b341">release_verified: false</text>
+  <rect x="852" y="18" width="106" height="24" rx="12" fill="#161b22" stroke="#30363d"/>
+  <text x="905" y="34" text-anchor="middle" class="sans" font-size="11" font-weight="600" fill="#79c0ff">No Remote Fetch</text>
+  <line x1="20" y1="64" x2="960" y2="64" stroke="#21262d" stroke-width="1"/>
+
+  <!-- LEFT PANEL: PASS -->
+  <rect x="20" y="76" width="460" height="362" rx="10" fill="#161b22" stroke="#238636" stroke-width="1.5"/>
+  <rect x="34" y="90" width="106" height="22" rx="11" fill="#1b4721" stroke="#3fb950" stroke-width="1"/>
+  <text x="87" y="105" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#56d364">PASS · exit 0</text>
+  <text x="150" y="105" class="sans" font-size="11.5" font-weight="600" fill="#7ee787">Requested checks passed</text>
+
+  <!-- Left command -->
+  <rect x="32" y="120" width="436" height="60" rx="6" fill="#0d1117" stroke="#30363d"/>
+  <text x="42" y="137" class="mono" font-size="10.2" fill="#79c0ff">$ python skills/release-evidence/scripts/release_evidence.py \</text>
+  <text x="42" y="153" class="mono" font-size="10.2" fill="#e6edf3">  --manifest m.json --expected-commit &lt;40-hex&gt; --run-smoke \</text>
+  <text x="42" y="169" class="mono" font-size="10.2" fill="#e6edf3">  --published-artifact dl.zip --output ./report-pass</text>
+
+  <!-- Left output -->
+  <rect x="32" y="188" width="436" height="184" rx="6" fill="#0d1117" stroke="#30363d"/>
+  <text x="42" y="205" class="mono" font-size="10.5" fill="#8b949e">{</text>
+  <text x="42" y="220" class="mono" font-size="10.5" fill="#e6edf3">  "release_verified": <tspan fill="#e3b341">false</tspan>,  <tspan fill="#8b949e">// always false</tspan></text>
+  <text x="42" y="235" class="mono" font-size="10.5" fill="#e6edf3">  "local_validation": { "status": <tspan fill="#56d364">"verified"</tspan> },</text>
+  <text x="42" y="250" class="mono" font-size="10.5" fill="#e6edf3">  "test_evidence": {</text>
+  <text x="42" y="265" class="mono" font-size="10.5" fill="#e6edf3">    "status": <tspan fill="#56d364">"supplied_records_checked"</tspan> },</text>
+  <text x="42" y="280" class="mono" font-size="10.5" fill="#e6edf3">  "download": {</text>
+  <text x="42" y="295" class="mono" font-size="10.5" fill="#e6edf3">    "status": <tspan fill="#56d364">"bytes_match"</tspan>, "origin_verified": <tspan fill="#e3b341">false</tspan> },</text>
+  <text x="42" y="310" class="mono" font-size="10.5" fill="#e6edf3">  "smoke": {</text>
+  <text x="42" y="325" class="mono" font-size="10.5" fill="#e6edf3">    "status": <tspan fill="#56d364">"verified"</tspan>, "exit_code": <tspan fill="#56d364">0</tspan>,</text>
+  <text x="42" y="340" class="mono" font-size="10.5" fill="#e6edf3">    "timed_out": <tspan fill="#79c0ff">false</tspan>, "log_sha256": "8f816b..." }</text>
+  <text x="42" y="355" class="mono" font-size="10.5" fill="#8b949e">}</text>
+
+  <!-- Left note -->
+  <rect x="32" y="380" width="436" height="46" rx="6" fill="#0f291a" stroke="#238636" stroke-width="1"/>
+  <text x="42" y="399" class="sans" font-size="11" font-weight="600" fill="#7ee787">Retains report.json, report.md, manifest &amp; smoke.log</text>
+  <text x="42" y="416" class="sans" font-size="10.8" fill="#a7f3d0">Smoke runs only with --run-smoke (trusted script, not a sandbox)</text>
+
+  <!-- RIGHT PANEL: FAIL -->
+  <rect x="500" y="76" width="460" height="362" rx="10" fill="#161b22" stroke="#da3633" stroke-width="1.5"/>
+  <rect x="514" y="90" width="104" height="22" rx="11" fill="#49171a" stroke="#f85149" stroke-width="1"/>
+  <text x="566" y="105" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#ff7b72">FAIL · exit 1</text>
+  <text x="628" y="105" class="sans" font-size="11.5" font-weight="600" fill="#ffa198">Mismatch withholds smoke</text>
+
+  <!-- Right command -->
+  <rect x="512" y="120" width="436" height="60" rx="6" fill="#0d1117" stroke="#30363d"/>
+  <text x="522" y="137" class="mono" font-size="10.2" fill="#79c0ff">$ python skills/release-evidence/scripts/release_evidence.py \</text>
+  <text x="522" y="153" class="mono" font-size="10.2" fill="#e6edf3">  --manifest m.json --expected-commit &lt;40-hex&gt; --run-smoke \</text>
+  <text x="522" y="169" class="mono" font-size="10.2" fill="#e6edf3">  --published-artifact bad.zip --output ./report-fail</text>
+
+  <!-- Right output -->
+  <rect x="512" y="188" width="436" height="184" rx="6" fill="#0d1117" stroke="#30363d"/>
+  <text x="522" y="205" class="mono" font-size="10.5" fill="#8b949e">{</text>
+  <text x="522" y="220" class="mono" font-size="10.5" fill="#e6edf3">  "release_verified": <tspan fill="#e3b341">false</tspan>,</text>
+  <text x="522" y="235" class="mono" font-size="10.5" fill="#e6edf3">  "local_validation": { "status": <tspan fill="#56d364">"verified"</tspan> },</text>
+  <text x="522" y="250" class="mono" font-size="10.5" fill="#e6edf3">  "test_evidence": {</text>
+  <text x="522" y="265" class="mono" font-size="10.5" fill="#e6edf3">    "status": <tspan fill="#56d364">"supplied_records_checked"</tspan> },</text>
+  <text x="522" y="280" class="mono" font-size="10.5" fill="#e6edf3">  "download": {</text>
+  <text x="522" y="295" class="mono" font-size="10.5" fill="#ff7b72">    "status": "failed", <tspan fill="#e6edf3">"origin_verified":</tspan> <tspan fill="#e3b341">false</tspan>,</text>
+  <text x="522" y="310" class="mono" font-size="10.2" fill="#ffa198">    "error": "supplied published artifact SHA-256 mismatch"</text>
+  <text x="522" y="325" class="mono" font-size="10.5" fill="#e6edf3">  },</text>
+  <text x="522" y="340" class="mono" font-size="10.5" fill="#d29922">  "smoke": { "status": "not_run" }</text>
+  <text x="522" y="355" class="mono" font-size="10.5" fill="#8b949e">}</text>
+
+  <!-- Right note -->
+  <rect x="512" y="380" width="436" height="46" rx="6" fill="#2b1416" stroke="#da3633" stroke-width="1"/>
+  <text x="522" y="399" class="sans" font-size="11" font-weight="600" fill="#ffa198">Published byte mismatch blocks --run-smoke execution</text>
+  <text x="522" y="416" class="sans" font-size="10.8" fill="#fecaca">Existing output dirs are never overwritten (refused with exit 2)</text>
+
+  <!-- Footer -->
+  <text x="24" y="462" class="sans" font-size="11" fill="#9198a1">Exit codes: <tspan class="mono" fill="#56d364">0</tspan> requested checks passed · <tspan class="mono" fill="#ff7b72">1</tspan> check failed (report written) · <tspan class="mono" fill="#d29922">2</tspan> setup/output error</text>
+  <text x="956" y="462" text-anchor="end" class="sans" font-size="11" fill="#9198a1">Matching bytes != provenance</text>
+</svg>

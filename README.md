@@ -1,68 +1,65 @@
+[English](README.md) · [简体中文](README.zh-CN.md)
+
 # Release Evidence
 
-Check release bytes against an expected commit and supplied test records. Optionally compare
-a separately downloaded artifact and run a declared, trusted Python smoke script.
-Python 3.11+, standard library only. No service accounts or network access required.
+[![CI](https://img.shields.io/github/actions/workflow/status/LeeJUNhao791/release-evidence/tests.yml?branch=main&label=CI)](https://github.com/LeeJUNhao791/release-evidence/actions/workflows/tests.yml)
+[![Release](https://img.shields.io/github/v/release/LeeJUNhao791/release-evidence?include_prereleases&label=Release)](https://github.com/LeeJUNhao791/release-evidence/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**Matching hashes do not prove source/build provenance or authenticate a download.**
-Test records are supplied assertions, not tests rerun by this tool. The report always keeps
-`release_verified: false` and labels each check separately.
+Check release artifact SHA-256 hashes and supplied test records against an independently obtained expected commit, optionally compare a separately downloaded artifact, and run a declared, trusted Python smoke script. **Python 3.11+**, standard library only — no service accounts, uploads, tags, releases, or network access.
+
+> [!IMPORTANT]
+> **Matching hashes do not prove source/build provenance or authenticate a download.**
+> Supplied test records are assertions checked for schema, commit match, and recorded zero exit code — not tests rerun by this tool. `release_verified` always stays `false`, and each check stage is reported separately.
+
+![Release Evidence PASS vs FAIL CLI demo](docs/assets/release-evidence-demo.svg)
 
 ## Quick start
 
-Prepare inputs using the [manifest contract](skills/release-evidence/references/manifest.md).
-Get the expected full commit independently from the release you intend to inspect.
+Prepare inputs using the [manifest contract](skills/release-evidence/references/manifest.md) and obtain the expected full lowercase Git commit (`40` or `64` hex chars) independently from the release you intend to inspect:
 
 ```sh
 python skills/release-evidence/scripts/release_evidence.py --manifest /path/to/manifest.json --expected-commit FULL_COMMIT --output /path/to/new-report
 ```
 
-To compare a public release, manually download it anonymously from the intended release URL
-first, then add `--published-artifact /path/to/download.zip`. The tool compares supplied bytes;
-it does not fetch URLs or establish where that file came from.
+- **Compare a public release download**: manually download the public artifact anonymously from the intended release URL first, then add `--published-artifact /path/to/download.zip`. The tool checks supplied bytes (`download.status: "bytes_match"`, `origin_verified: false`); it does not fetch URLs or establish where the file came from.
+- **Opt-in smoke execution (`--run-smoke`)**: only after inspecting and authorizing the declared Python script, add `--run-smoke`. Smoke extracts the bounded ZIP into a fresh temporary directory with strict archive limits (`<= 64 MiB` archive, `<= 1000` entries, `<= 128 MiB` expanded; rejects traversal, symlinks/special files, encryption, duplicate/case-colliding entries, and file/directory collisions) and runs `python -I` with bounded time (`1–60s`) and `<= 1 MiB` `smoke.log`.
+- **Without `--run-smoke`, no artifact-supplied code executes.** Even with extraction validation and `python -I`, **this is not a sandbox**: smoke runs with your user privileges and host environment. Do not run untrusted scripts or scripts that spawn background processes.
 
-After inspecting and authorizing the declared script, add `--run-smoke`. Smoke runs in a
-fresh temporary extraction directory with bounded ZIP size, time and captured output.
-It still runs with your privileges and environment: **this is not a sandbox**. Do not use
-untrusted scripts or commands that spawn background processes. Without the flag no code runs.
+## Report stages & exit codes
 
-Read `report.json` for exact checks and `report.md` for their summary. Existing output
-directories are never overwritten. Exit 0 indicates requested checks passed, not release
-acceptance. Artifact/record mismatches and failed commands withhold subsequent checks.
+Read `report.json` for authoritative hashes, commands, and errors, and `report.md` for the summary table. Existing `--output` directories are never overwritten.
 
-## Agent skill
+| Stage | Passing status | What it verifies (and does not verify) |
+| --- | --- | --- |
+| `local_validation` | `verified` | Manifest schema (`v1`), commit match, local artifact SHA-256 (`<= 64 MiB`), and supplied test-record hashes |
+| `test_evidence` | `supplied_records_checked` | 1–100 JSON records match expected commit, nonempty `command`, and `exit_code == 0` (commands are **not** rerun) |
+| `download` | `bytes_match` | Optional `--published-artifact` bytes match local artifact SHA-256 (`origin_verified` remains `false`) |
+| `smoke` | `verified` | Optional `--run-smoke` executes declared `{python}` `.py` member with `-I` and exits `0` within timeout/log limits |
+| `release_verified` | `false` (always) | Never set to `true`; matching bytes/records are not provenance or release acceptance |
 
-Copy the complete `skills/release-evidence` folder into your agent's skill directory, or
-reference its [SKILL.md](skills/release-evidence/SKILL.md) directly. The folder includes all
-required helpers and references. This repository does not install anything globally.
+| Exit code | Meaning |
+| --- | --- |
+| `0` | All **requested** checks passed (omitted stages remain `not_run`; not release acceptance) |
+| `1` | A check failed and `report.json` / `report.md` were written; artifact/record mismatches or failures withhold subsequent stages (`not_run`) |
+| `2` | Invalid arguments or `--output` setup failure (existing output directories are untouched) |
 
-## Development
+## Portable agent skill
+
+Copy the complete [`skills/release-evidence`](skills/release-evidence) folder into your agent's skill directory, or reference its [SKILL.md](skills/release-evidence/SKILL.md) directly. The folder includes `SKILL.md`, `references/manifest.md`, `scripts/release_evidence.py`, and `LICENSE`, and installs nothing globally.
+
+## Development, CI & community
 
 ```sh
 python -m unittest discover -s tests -v
 ```
 
-Tests use generated local fixtures; they do not contact a release service. CI is configured
-for Windows and Linux with Python 3.11 and 3.13. Configured CI is not a claim that remote CI
-has run. See [contributing](CONTRIBUTING.md) and [security](SECURITY.md). MIT licensed.
+Unit tests use generated local fixtures and never contact a release service. [CI](.github/workflows/tests.yml) is configured for Windows and Linux with Python 3.11 and 3.13; **configured CI is not a claim that remote CI has run**.
 
-## 中文说明
-
-这个工具将预期的完整 Git commit、发布文件 SHA-256 和提供的测试记录放在同一份证据报告中。
-它会核对这些字段和文件内容，但不会证明“这个 commit 确实构建出了这个文件”，也不会重新运行
-测试记录里的命令。`release_verified` 始终为 `false`，各项结果单独标记。
-
-1. 按[清单规范](skills/release-evidence/references/manifest.md)准备 JSON 和真实测试记录，
-   从你要检查的版本独立取得预期 commit，然后运行上面的命令。
-2. 如需检查公开发布文件，先从对应发布地址匿名手动下载，再传入 `--published-artifact`。
-   `bytes_match` 只表示字节摘要一致，不代表下载来源已验证。
-3. 只有审阅并明确授权运行脚本后，才加 `--run-smoke`。程序检查 ZIP 路径、文件类型和大小，
-   在临时目录运行声明的 Python 脚本并保留退出码和日志；它不是沙箱，不能运行不可信脚本或后台子进程。
-4. 查看输出目录里的 JSON/Markdown 报告。已有目录不会被覆盖；失败会阻止后续检查。
-   退出码 0 仅代表本次请求的检查通过，不代表完整发布验收通过。
-
-需要 Python 3.11 或更新版本，无第三方依赖。此项目不登录账号、不上传文件、不创建发布或标签。
+- Specification & manifest contract: [SPEC.md](SPEC.md) · [skills/release-evidence/references/manifest.md](skills/release-evidence/references/manifest.md)
+- Release history: [CHANGELOG.md](CHANGELOG.md)
+- Community & policy: [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [LICENSE](LICENSE)
 
 ## Downloadable preview
 
-See [source/skill ZIP instructions and the EdgeEval case study](docs/public-preview.md).
+[Source/skill ZIP instructions and EdgeEval case study](docs/public-preview.md).
