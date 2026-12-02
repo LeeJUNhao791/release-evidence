@@ -63,3 +63,5 @@ python -m unittest discover -s tests -v
 ## 下载预发布版
 
 [源码包、独立技能包下载说明与 EdgeEval 试用案例](docs/public-preview.md)。
+
+[复现公开包检查：真实测试记录、正常 ZIP 与篡改副本](docs/case-study.zh-CN.md)。
