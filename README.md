@@ -62,3 +62,7 @@ has run. See [contributing](CONTRIBUTING.md) and [security](SECURITY.md). MIT li
    退出码 0 仅代表本次请求的检查通过，不代表完整发布验收通过。
 
 需要 Python 3.11 或更新版本，无第三方依赖。此项目不登录账号、不上传文件、不创建发布或标签。
+
+## Downloadable preview
+
+See [source/skill ZIP instructions and the EdgeEval case study](docs/public-preview.md).
