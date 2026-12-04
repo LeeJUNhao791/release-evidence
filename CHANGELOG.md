@@ -5,11 +5,14 @@ Published source previews are listed below; Unreleased entries describe newer re
 
 ## Unreleased
 
+## v0.1.0-preview.3 - 2026-12-04
+
+- Added reproducible bilingual public case study at [docs/case-study.md](docs/case-study.md) and [docs/case-study.zh-CN.md](docs/case-study.zh-CN.md), linked from `README.md` and `README.zh-CN.md`.
 - Split the bilingual documentation into English [README.md](README.md) and Simplified Chinese [README.zh-CN.md](README.zh-CN.md) with a top language switcher, shields.io status badges, and preserved provenance/non-sandbox warnings.
 - Added high-contrast PASS vs FAIL CLI demo card at [docs/assets/release-evidence-demo.svg](docs/assets/release-evidence-demo.svg).
 - Added `.github/ISSUE_TEMPLATE/bug_report.md` and `.github/pull_request_template.md` matching the honest scope/evidence templates.
 - Expanded `.gitignore` with `*.py[cod]`, `.venv/`, `.pytest_cache/`, `.DS_Store`, and `Thumbs.db`.
-- Added this `CHANGELOG.md`.
+- Added `CHANGELOG.md` and updated `docs/public-preview.md` for `v0.1.0-preview.3`.
 
 ## v0.1.0-preview.2 - 2026-12-02
 
