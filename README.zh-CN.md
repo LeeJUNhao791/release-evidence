@@ -58,7 +58,7 @@ python -m unittest discover -s tests -v
 
 - 规范与清单契约：[SPEC.md](SPEC.md) · [skills/release-evidence/references/manifest.md](skills/release-evidence/references/manifest.md)
 - 变更记录：[CHANGELOG.md](CHANGELOG.md)
-- 社区与安全：[CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [LICENSE](LICENSE)
+- 社区与安全：[CONTRIBUTING.md](CONTRIBUTING.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) · [SECURITY.md](SECURITY.md) · [LICENSE](LICENSE)
 
 ## 下载预发布版
 
