@@ -8,4 +8,5 @@ claims in fixtures. Keep supplied assertions separate from observed execution.
 
 Use issues for reproducible bugs and focused proposals; include OS, Python version, a minimal
 sanitized manifest, expected result and actual report. Be respectful and constructive in
-reviews. Do not post security-sensitive details in public issues; see SECURITY.md.
+reviews; see [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Do not post security-sensitive
+details in public issues; see SECURITY.md.

@@ -58,7 +58,7 @@ Unit tests use generated local fixtures and never contact a release service. [CI
 
 - Specification & manifest contract: [SPEC.md](SPEC.md) · [skills/release-evidence/references/manifest.md](skills/release-evidence/references/manifest.md)
 - Release history: [CHANGELOG.md](CHANGELOG.md)
-- Community & policy: [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [LICENSE](LICENSE)
+- Community & policy: [CONTRIBUTING.md](CONTRIBUTING.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) · [SECURITY.md](SECURITY.md) · [LICENSE](LICENSE)
 
 ## Downloadable preview
 
