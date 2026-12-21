@@ -14,6 +14,10 @@
 
 ![Release Evidence 通过与失败对比演示](docs/assets/release-evidence-demo.svg)
 
+![release-evidence 15 秒离线 CLI 演示：篡改下载包拦截并阻止冒烟执行（退出码 1）、字节一致与冒烟通过（退出码 0）及拒绝覆盖已有输出目录（退出码 2）](docs/assets/release-evidence-demo.gif)
+
+*编辑后的 15 秒终端回放，渲染自与 [tests/test_release_evidence.py](tests/test_release_evidence.py) 一致的合成夹具上的真实离线 CLI 输出（不联网抓取；`release_verified` 始终为 `false`）。详见[脱敏完整输出](docs/assets/release-evidence-demo-transcript.txt)与[渲染脚本](docs/assets/render_demo.py)。*
+
 ## 快速开始
 
 按[清单规范](skills/release-evidence/references/manifest.md)准备 JSON 清单与真实测试记录，并从你要检查的发布版本独立取得预期完整小写 Git commit（40 或 64 位十六进制）：

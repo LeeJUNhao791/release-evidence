@@ -1,0 +1,128 @@
+# release-evidence — Offline CLI Execution Transcript
+# Provenance: Executed locally via `python -B skills/release-evidence/scripts/release_evidence.py` (Python 3.11.4 stdlib) against deterministic synthetic fixtures matching tests/test_release_evidence.py.
+# Boundary: Synthetic offline replay only (no network fetch; matching bytes != provenance; release_verified is always false).
+# Redactions: Host-specific paths replaced with <TMP_DIR>, <SMOKE_TMP>, <PYTHON>, <PYTHON_DIR>, <REPO_ROOT>, <USER_HOME>.
+
+=== 1/3 Tampered published artifact withholds --run-smoke ===
+$ python -B skills/release-evidence/scripts/release_evidence.py --manifest manifest.json --expected-commit aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --published-artifact tampered.zip --run-smoke --output report-fail
+report-fail\report.json
+[exit_code=1]
+
+--- report-fail/report.json ---
+{
+  "schema_version": 1,
+  "expected_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "release_verified": false,
+  "limitations": [
+    "Supplied records are not rerun; commit/build linkage is an assertion.",
+    "Matching bytes do not authenticate source, download origin, or provenance.",
+    "Smoke is trusted code execution, not a sandbox or full acceptance test."
+  ],
+  "local_validation": {
+    "status": "verified",
+    "artifact_sha256": "6190adbfb680ba04512efdc9b1930d1cf046195c2405fb90e3234fff7b242b23",
+    "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "download": {
+    "status": "failed",
+    "artifact_sha256": "19a4b4b802a72820aa23ea754d0b21eb8687b758aff99aa8a1268e11637a83f5",
+    "declared_url": "https://example.org/release.zip",
+    "origin_verified": false,
+    "method": "operator_supplied_file",
+    "error": "supplied published artifact SHA-256 mismatch"
+  },
+  "test_evidence": {
+    "status": "supplied_records_checked",
+    "records": [
+      {
+        "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "command": [
+          "python",
+          "-m",
+          "unittest"
+        ],
+        "exit_code": 0,
+        "sha256": "815ce8342d93ad864fc3563a94ed9ac9325788675ff38d9da049e04fa917738c",
+        "retained_path": "test-record-0.json"
+      }
+    ]
+  },
+  "smoke": {
+    "status": "not_run"
+  },
+  "manifest_sha256": "9e20503c03668080f9eaa7024ac3d08d28af72d4a3a89a882879d879643320fb"
+}
+
+=== 2/3 Matching published artifact + opt-in smoke check ===
+$ python -B skills/release-evidence/scripts/release_evidence.py --manifest manifest.json --expected-commit aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --published-artifact download.zip --run-smoke --output report-pass
+report-pass\report.json
+[exit_code=0]
+
+--- report-pass/report.json ---
+{
+  "schema_version": 1,
+  "expected_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "release_verified": false,
+  "limitations": [
+    "Supplied records are not rerun; commit/build linkage is an assertion.",
+    "Matching bytes do not authenticate source, download origin, or provenance.",
+    "Smoke is trusted code execution, not a sandbox or full acceptance test."
+  ],
+  "local_validation": {
+    "status": "verified",
+    "artifact_sha256": "6190adbfb680ba04512efdc9b1930d1cf046195c2405fb90e3234fff7b242b23",
+    "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "download": {
+    "status": "bytes_match",
+    "artifact_sha256": "6190adbfb680ba04512efdc9b1930d1cf046195c2405fb90e3234fff7b242b23",
+    "declared_url": "https://example.org/release.zip",
+    "origin_verified": false,
+    "method": "operator_supplied_file"
+  },
+  "test_evidence": {
+    "status": "supplied_records_checked",
+    "records": [
+      {
+        "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "command": [
+          "python",
+          "-m",
+          "unittest"
+        ],
+        "exit_code": 0,
+        "sha256": "815ce8342d93ad864fc3563a94ed9ac9325788675ff38d9da049e04fa917738c",
+        "retained_path": "test-record-0.json"
+      }
+    ]
+  },
+  "smoke": {
+    "status": "verified",
+    "artifact_sha256": "6190adbfb680ba04512efdc9b1930d1cf046195c2405fb90e3234fff7b242b23",
+    "artifact_input": "published",
+    "command": [
+      "<PYTHON>",
+      "-I",
+      "<SMOKE_TMP>\\smoke.py"
+    ],
+    "declared_argv": [
+      "{python}",
+      "smoke.py"
+    ],
+    "timeout_seconds": 5,
+    "exit_code": 0,
+    "timed_out": false,
+    "output_limit_exceeded": false,
+    "log_sha256": "8f816b8d617ee3078bd0bf085ae9ccd4c38f53e8722413b704997a325d23b22f"
+  },
+  "manifest_sha256": "9e20503c03668080f9eaa7024ac3d08d28af72d4a3a89a882879d879643320fb"
+}
+
+--- report-pass/smoke.log ---
+smoke ok
+
+=== 3/3 No-overwrite guard: reuse existing --output directory ===
+$ python -B skills/release-evidence/scripts/release_evidence.py --manifest manifest.json --expected-commit aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --output report-pass
+[stderr]
+Cannot create new output directory: [WinError 183] 当文件已存在时，无法创建该文件。: 'report-pass'
+[exit_code=2]

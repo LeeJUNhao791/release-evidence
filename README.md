@@ -14,6 +14,10 @@ Check release artifact SHA-256 hashes and supplied test records against an indep
 
 ![Release Evidence PASS vs FAIL CLI demo](docs/assets/release-evidence-demo.svg)
 
+![15-second offline CLI replay of release-evidence catching a tampered download and withholding smoke (exit 1), verifying matching bytes and smoke (exit 0), and refusing to overwrite an existing output directory (exit 2)](docs/assets/release-evidence-demo.gif)
+
+*15-second edited replay of actual CLI output on synthetic fixtures matching [tests/test_release_evidence.py](tests/test_release_evidence.py) (no network fetch; `release_verified` stays `false`). See the [sanitized transcript](docs/assets/release-evidence-demo-transcript.txt) and [renderer script](docs/assets/render_demo.py).*
+
 ## Quick start
 
 Prepare inputs using the [manifest contract](skills/release-evidence/references/manifest.md) and obtain the expected full lowercase Git commit (`40` or `64` hex chars) independently from the release you intend to inspect:
