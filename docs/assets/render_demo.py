@@ -32,15 +32,17 @@ CLI_REL = "skills/release-evidence/scripts/release_evidence.py"
 CLI_PATH = REPO_ROOT / CLI_REL
 DEMO_COMMIT = "a" * 40
 
-FORBIDDEN_RE = re.compile(
-    r"cadabra"
-    r"|(?<![A-Za-z])[A-Za-z]:[\\/]+"
-    r"|/(?:Users|home)/"
-    r"|AppData"
-    r"|E:[\\/]+myGoogleDrive"
-    r"|(?:sk-|ghp_|github_pat_|AKIA|AIza|xoxb-)[A-Za-z0-9_\-]+",
-    re.IGNORECASE,
-)
+_HOME_USER = Path.home().name
+_FORBIDDEN_PARTS = [
+    r"(?<![A-Za-z])[A-Za-z]:[\\/]+",
+    r"/(?:Users|home)/",
+    r"AppData",
+    r"/(?:Volumes|mnt|media)/",
+    r"(?:sk-|ghp_|github_pat_|AKIA|AIza|xoxb-)[A-Za-z0-9_\-]+",
+]
+if len(_HOME_USER) >= 3:
+    _FORBIDDEN_PARTS.insert(0, re.escape(_HOME_USER))
+FORBIDDEN_RE = re.compile("|".join(_FORBIDDEN_PARTS), re.IGNORECASE)
 
 
 def _sha256(path: Path) -> str:
