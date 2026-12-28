@@ -1,7 +1,7 @@
-# Source preview v0.1.0-preview.3
+# Source release v0.1.0
 
 Requires Python 3.11+. Download the source ZIP or the skill ZIP plus SHA256SUMS
-from this repository's v0.1.0-preview.3 prerelease. These are source distributions;
+from this repository's v0.1.0 release. These are source distributions;
 no package manager installation is required. Keep the complete extracted folder.
 The skill ZIP includes its own SKILL.md, references, helper and license.
 
@@ -19,8 +19,8 @@ Source files are under `source-preview/release-evidence/`; the standalone skill 
 From a Git checkout, use an output directory outside the repository:
 
 ```console
-git archive --format=zip --prefix=release-evidence/ --output=../release-evidence-source.zip v0.1.0-preview.3
-git archive --format=zip --prefix=release-evidence/ --output=../release-evidence-skill.zip v0.1.0-preview.3:skills/release-evidence
+git archive --format=zip --prefix=release-evidence/ --output=../release-evidence-source.zip v0.1.0
+git archive --format=zip --prefix=release-evidence/ --output=../release-evidence-skill.zip v0.1.0:skills/release-evidence
 ```
 
 The release manifest records the full commit, both archive hashes, file names and
@@ -31,7 +31,7 @@ archives are made from the committed Git objects.
 ## Scope
 
 Only documented commands and assertions are covered. Real-device acceptance is
-not part of this preview. Review commands before executing trusted code.
+not part of this release. Review commands before executing trusted code.
 
 ## Check your release inputs
 

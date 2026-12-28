@@ -3,7 +3,7 @@
 # Release Evidence
 
 [![CI](https://img.shields.io/github/actions/workflow/status/LeeJUNhao791/release-evidence/tests.yml?branch=main&label=CI)](https://github.com/LeeJUNhao791/release-evidence/actions/workflows/tests.yml)
-[![Release](https://img.shields.io/github/v/release/LeeJUNhao791/release-evidence?include_prereleases&label=Release)](https://github.com/LeeJUNhao791/release-evidence/releases)
+[![Release](https://img.shields.io/github/v/release/LeeJUNhao791/release-evidence?label=Release)](https://github.com/LeeJUNhao791/release-evidence/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 将预期完整 Git commit、发布文件 SHA-256 与提供的测试记录放在同一份本地证据报告中核对；可选比较单独下载的发布包，或运行明确声明且已审阅授权的 Python 冒烟脚本。**需要 Python 3.11+，仅依赖标准库** — 不登录账号、不联网抓取、不上传文件，也不会创建 GitHub 发布或标签。
@@ -64,7 +64,7 @@ python -m unittest discover -s tests -v
 - 变更记录：[CHANGELOG.md](CHANGELOG.md)
 - 社区与安全：[CONTRIBUTING.md](CONTRIBUTING.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) · [SECURITY.md](SECURITY.md) · [LICENSE](LICENSE)
 
-## 下载预发布版
+## 下载发布版
 
 [源码包、独立技能包下载说明与 EdgeEval 试用案例](docs/public-preview.md)。
 

@@ -1,9 +1,17 @@
 # Changelog
 
 All notable changes to Release Evidence are documented in this file.
-Published source previews are listed below; Unreleased entries describe newer repository changes.
+Published releases and earlier source previews are listed below; Unreleased entries describe newer repository changes.
 
 ## Unreleased
+
+## [0.1.0] - 2026-12-28
+
+- Promoted Release Evidence from `v0.1.0-preview.3` to stable `v0.1.0` with all honest verification boundaries preserved (`release_verified` always stays `false`; `--run-smoke` remains opt-in and is not a sandbox).
+- Added 15-second offline CLI demo GIF ([docs/assets/release-evidence-demo.gif](docs/assets/release-evidence-demo.gif)), sanitized replay transcript ([docs/assets/release-evidence-demo-transcript.txt](docs/assets/release-evidence-demo-transcript.txt)), and deterministic renderer ([docs/assets/render_demo.py](docs/assets/render_demo.py)) linked from `README.md` and `README.zh-CN.md`.
+- Replaced literal host username and drive path patterns in `docs/assets/render_demo.py` with dynamic host-path redaction.
+- Added community conduct guidance ([CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)) and updated community/policy links across `CONTRIBUTING.md`, `SECURITY.md`, `README.md`, and `README.zh-CN.md`.
+- Updated Release badges to `/releases/latest` (stable) and updated source/skill archive instructions in [docs/public-preview.md](docs/public-preview.md) for `v0.1.0`.
 
 ## v0.1.0-preview.3 - 2026-12-04
 

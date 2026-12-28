@@ -3,7 +3,7 @@
 # Release Evidence
 
 [![CI](https://img.shields.io/github/actions/workflow/status/LeeJUNhao791/release-evidence/tests.yml?branch=main&label=CI)](https://github.com/LeeJUNhao791/release-evidence/actions/workflows/tests.yml)
-[![Release](https://img.shields.io/github/v/release/LeeJUNhao791/release-evidence?include_prereleases&label=Release)](https://github.com/LeeJUNhao791/release-evidence/releases)
+[![Release](https://img.shields.io/github/v/release/LeeJUNhao791/release-evidence?label=Release)](https://github.com/LeeJUNhao791/release-evidence/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 Check release artifact SHA-256 hashes and supplied test records against an independently obtained expected commit, optionally compare a separately downloaded artifact, and run a declared, trusted Python smoke script. **Python 3.11+**, standard library only — no service accounts, uploads, tags, releases, or network access.
@@ -64,7 +64,7 @@ Unit tests use generated local fixtures and never contact a release service. [CI
 - Release history: [CHANGELOG.md](CHANGELOG.md)
 - Community & policy: [CONTRIBUTING.md](CONTRIBUTING.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) · [SECURITY.md](SECURITY.md) · [LICENSE](LICENSE)
 
-## Downloadable preview
+## Downloadable release
 
 [Source/skill ZIP instructions and EdgeEval case study](docs/public-preview.md).
 
